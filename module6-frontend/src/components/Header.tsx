@@ -15,6 +15,11 @@ export function TopHeader({
 
   const academicYears = ['AY 2026–27', 'AY 2025–26', 'AY 2024–25'];
 
+  const handleLogout = () => {
+    localStorage.clear();
+    window.location.href = process.env.NEXT_PUBLIC_LOGIN_URL || "/";
+  };
+
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-ink-200/80 bg-white px-8 shadow-sm">
       {/* Left: College Name & Principal Role */}
@@ -64,11 +69,7 @@ export function TopHeader({
 
         {/* Logout Button */}
         <button
-          onClick={() => {
-            if (confirm('Are you sure you want to log out?')) {
-              window.location.reload();
-            }
-          }}
+          onClick={handleLogout}
           className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700 shadow-2xs transition-all hover:bg-ink-50 hover:text-ink-900 active:scale-95"
         >
           <LogOut className="h-3.5 w-3.5 text-ink-500" />
