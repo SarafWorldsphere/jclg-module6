@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BookOpen, Info, Loader2 } from 'lucide-react';
+import { BookOpen, Loader2 } from 'lucide-react';
 import { Card, Pill, ProgressBar, SectionHeader } from '@/components/ui';
 import { getFacultySyllabus, type FacultySyllabusItem } from '@/services/api';
 

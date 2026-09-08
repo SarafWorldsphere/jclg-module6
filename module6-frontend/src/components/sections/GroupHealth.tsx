@@ -5,10 +5,10 @@ import { ChevronRight, HeartPulse, Loader2 } from 'lucide-react';
 import { Card, ProgressBar, SectionHeader, StatusBadge, TrendIndicator } from '@/components/ui';
 import { getProgressAnalytics, type ProgressAnalyticsData } from '@/services/api';
 
-const statusMap: Record<string, 'healthy' | 'warning' | 'critical'> = {
+const statusMap: Record<string, 'healthy' | 'attention' | 'critical'> = {
   HEALTHY: 'healthy',
   STABLE: 'healthy',
-  NEEDS_ATTENTION: 'warning',
+  NEEDS_ATTENTION: 'attention',
   CRITICAL: 'critical',
 };
 
@@ -71,19 +71,19 @@ export function GroupHealthOverview() {
                     label: 'Attendance',
                     value: g.attendance_percentage,
                     max: 100,
-                    color: g.attendance_percentage >= 95 ? 'success' : g.attendance_percentage >= 90 ? 'brand' : 'warning',
+                    color: g.attendance_percentage >= 95 ? 'success' : g.attendance_percentage >= 90 ? 'brand' : 'attention',
                   },
                   {
                     label: 'Exam Avg',
                     value: g.exam_average,
                     max: 100,
-                    color: g.exam_average >= 78 ? 'success' : g.exam_average >= 72 ? 'brand' : 'warning',
+                    color: g.exam_average >= 78 ? 'success' : g.exam_average >= 72 ? 'brand' : 'attention',
                   },
                   {
                     label: 'Syllabus',
                     value: g.syllabus_percentage,
                     max: 100,
-                    color: g.syllabus_percentage >= 70 ? 'success' : g.syllabus_percentage >= 60 ? 'brand' : 'warning',
+                    color: g.syllabus_percentage >= 70 ? 'success' : g.syllabus_percentage >= 60 ? 'brand' : 'attention',
                   },
                 ].map((m) => (
                   <div key={m.label}>

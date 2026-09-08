@@ -61,7 +61,14 @@ export function AttendanceVsPerformance() {
   const rawBands = data?.attendance_vs_performance?.bands || [];
 
   // Map scatter points with color matching their attendance band
-  const scatterData = rawScatter.map((s: any) => {
+  type ScatterPoint = {
+  attendance_percentage?: number | string | null;
+  result_percentage?: number | string | null;
+  student_name?: string | null;
+  roll_number?: string | number | null;
+};
+
+const scatterData = rawScatter.map((s: ScatterPoint) => {
     const att = Number(s.attendance_percentage || 0);
     const res = Number(s.result_percentage || 0);
     const color = att >= 90 ? '#10B981' : att >= 75 ? '#2563EB' : '#EF4444';
