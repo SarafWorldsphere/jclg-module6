@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, ChevronDown, LogOut } from 'lucide-react';
+import { Calendar, ChevronDown, LogOut, Bell } from 'lucide-react';
 import type { AlertCategory } from '@/types';
 
 export function TopHeader({

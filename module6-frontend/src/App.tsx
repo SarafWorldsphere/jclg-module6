@@ -15,7 +15,6 @@ import { GroupHealthOverview } from '@/components/sections/GroupHealth';
 import { EarlyWarning } from '@/components/sections/EarlyWarning';
 import { AIInsights } from '@/components/sections/AIInsights';
 import { PrincipalAction } from '@/components/sections/PrincipalAction';
-import { alertCategories } from '@/data';
 import { CalendarCheck, Users, GraduationCap, Bell } from 'lucide-react';
 import { getProgressOverview, type ProgressOverviewData } from '@/services/api';
 

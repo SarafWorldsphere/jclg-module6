@@ -117,9 +117,6 @@ export function StudentAttendance() {
   const activeGroup = groups.find((g) => g.group_id === expandedGroupId);
   const activeSections = expandedGroupId ? sectionsMap[expandedGroupId] || [] : [];
   const activeSection = activeSections.find((s) => s.section_id === expandedSectionId);
-  const activeStudentKey = expandedGroupId && expandedSectionId ? `${expandedGroupId}-${expandedSectionId}` : '';
-  const activeStudents = activeStudentKey ? studentsMap[activeStudentKey] || [] : [];
-  const activeAbsentStudents = activeStudents.filter((s) => s.attendance_status?.toUpperCase() === 'ABSENT');
 
   return (
     <section>
