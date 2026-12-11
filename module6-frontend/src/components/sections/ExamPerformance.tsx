@@ -99,7 +99,7 @@ export function ExamPerformance() {
         subtitle="College → Group → Section → Subject"
         icon={<ClipboardList className="h-4.5 w-4.5" />}
         action={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {loading && (
               <div className="flex items-center gap-1.5 text-xs text-brand-600 font-semibold">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -147,21 +147,21 @@ export function ExamPerformance() {
 
         {/* Right: Group-wise Performance Table */}
         <Card className="p-4 lg:col-span-8 overflow-hidden">
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-bold text-ink-900">Group-wise Performance</span>
             <span className="text-xs font-semibold text-ink-400">{groups.length} Groups Enrolled</span>
           </div>
 
           <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[520px] text-left text-xs">
               <thead>
                 <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400">
-                  <th className="pb-2.5 font-bold">GROUP</th>
-                  <th className="pb-2.5 font-bold">AVG %</th>
-                  <th className="pb-2.5 font-bold">PASS %</th>
-                  <th className="pb-2.5 font-bold">FAIL %</th>
-                  <th className="pb-2.5 font-bold text-center">STUDENTS</th>
-                  <th className="pb-2.5 font-bold text-center">FAILED</th>
+                  <th className="pb-2.5 pr-3 font-bold whitespace-nowrap">GROUP</th>
+                  <th className="pb-2.5 pr-3 font-bold whitespace-nowrap">AVG %</th>
+                  <th className="pb-2.5 pr-3 font-bold whitespace-nowrap">PASS %</th>
+                  <th className="pb-2.5 pr-3 font-bold whitespace-nowrap">FAIL %</th>
+                  <th className="pb-2.5 px-2 font-bold text-center whitespace-nowrap">STUDENTS</th>
+                  <th className="pb-2.5 px-2 font-bold text-center whitespace-nowrap">FAILED</th>
                   <th className="pb-2.5 text-right"></th>
                 </tr>
               </thead>
@@ -241,8 +241,8 @@ export function ExamPerformance() {
       {activeGroup && (
         <Card className="mt-4 overflow-hidden shadow-sm animate-fade-in">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-ink-100 bg-ink-50/70 px-4 py-3">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/70 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-xs font-extrabold uppercase tracking-wider text-ink-500">DRILL-DOWN</span>
               <span className="text-xs font-bold text-brand-700">{getShortGroupName(activeGroup.group_name)}</span>
               <span className="text-xs font-medium text-ink-400">({activeGroup.group_name})</span>
@@ -309,7 +309,7 @@ export function ExamPerformance() {
               })}
 
               {activeSections.length === 0 && (
-                <div className="col-span-3 py-6 text-center text-xs text-ink-400">
+                <div className="col-span-full py-6 text-center text-xs text-ink-400">
                   No section data available for this group.
                 </div>
               )}
@@ -317,10 +317,10 @@ export function ExamPerformance() {
 
             {/* Subjects Table for the selected section */}
             {activeSectionWithSubjects && viewSubjectsSectionId === activeSectionWithSubjects.section_id && (
-              <div className="mt-4 rounded-xl border border-ink-200/80 bg-ink-50/40 p-4 animate-slide-down">
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-brand-600" />
+              <div className="mt-4 rounded-xl border border-ink-200/80 bg-ink-50/40 p-3 sm:p-4 animate-slide-down">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <BookOpen className="h-4 w-4 shrink-0 text-brand-600" />
                     <span className="text-xs font-extrabold uppercase tracking-wide text-ink-800">
                       Subject Performance — Section {activeSectionWithSubjects.section_name} ({getShortGroupName(activeGroup.group_name)})
                     </span>
@@ -330,17 +330,17 @@ export function ExamPerformance() {
                   </span>
                 </div>
 
-                <div className="overflow-x-auto rounded-lg bg-white border border-ink-200/70">
-                  <table className="w-full text-left text-xs">
+                <div className="overflow-x-auto scrollbar-thin rounded-lg bg-white border border-ink-200/70">
+                  <table className="w-full min-w-[640px] text-left text-xs">
                     <thead>
                       <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400 bg-ink-50/70">
-                        <th className="px-4 py-2.5 font-bold">SUBJECT</th>
-                        <th className="px-4 py-2.5 font-bold">AVG %</th>
-                        <th className="px-4 py-2.5 font-bold">PASS %</th>
-                        <th className="px-4 py-2.5 font-bold">FAIL %</th>
-                        <th className="px-4 py-2.5 font-bold">HIGHEST %</th>
-                        <th className="px-4 py-2.5 font-bold">LOWEST %</th>
-                        <th className="px-4 py-2.5 font-bold">STATUS</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">SUBJECT</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">AVG %</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">PASS %</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">FAIL %</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">HIGHEST %</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">LOWEST %</th>
+                        <th className="px-4 py-2.5 font-bold whitespace-nowrap">STATUS</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-ink-100">

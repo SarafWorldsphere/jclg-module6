@@ -137,7 +137,7 @@ export function StudentAttendance() {
       {/* Top metrics + trend */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="p-4 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-bold text-ink-900">Attendance Trend</span>
             <div className="flex items-center gap-1 rounded-lg bg-ink-100 p-0.5">
               {(['today', '7', '30'] as const).map((r) => (
@@ -153,7 +153,7 @@ export function StudentAttendance() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div>
               <div className="text-[10px] font-bold uppercase tracking-wide text-ink-400">Present</div>
               <div className="text-xl font-extrabold text-success-600">{totalPresent.toLocaleString()}</div>
@@ -203,7 +203,7 @@ export function StudentAttendance() {
       {/* Drill-down: College → Group → Section → Students */}
       <Card className="mt-4 overflow-hidden shadow-sm">
         {/* Breadcrumb Header */}
-        <div className="flex items-center gap-2 border-b border-ink-100 bg-ink-50/70 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-ink-100 bg-ink-50/70 px-4 py-3">
           <span className="text-xs font-extrabold uppercase tracking-wider text-ink-500">DRILL-DOWN</span>
           <span className="text-xs font-medium text-ink-400">College</span>
           {activeGroup && (
@@ -236,7 +236,7 @@ export function StudentAttendance() {
                     setExpandedGroupId(isGroupOpen ? null : g.group_id);
                     setExpandedSectionId(null);
                   }}
-                  className={`flex w-full items-center gap-4 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                  className={`flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3 text-left transition-colors cursor-pointer sm:flex-nowrap sm:gap-4 sm:px-4 sm:py-3.5 ${
                     isGroupOpen ? 'bg-brand-50/30 font-semibold' : 'hover:bg-ink-50'
                   }`}
                 >
@@ -245,9 +245,9 @@ export function StudentAttendance() {
                       isGroupOpen ? 'rotate-90 text-brand-600' : ''
                     }`}
                   />
-                  <span className="w-24 text-sm font-bold text-ink-900 truncate">{g.group_name}</span>
+                  <span className="min-w-0 flex-1 text-sm font-bold text-ink-900 truncate sm:flex-none sm:w-24">{g.group_name}</span>
 
-                  <div className="flex flex-1 items-center gap-4 text-xs text-ink-500">
+                  <div className="order-last flex w-full items-center gap-4 pl-7 text-xs text-ink-500 sm:order-none sm:w-auto sm:flex-1 sm:pl-0">
                     <span className="flex items-center gap-1">
                       <Users className="h-3.5 w-3.5 text-ink-400" /> {g.total_students}
                     </span>
@@ -267,13 +267,15 @@ export function StudentAttendance() {
                     />
                   </div>
 
-                  <span className="w-14 text-right text-sm font-extrabold text-ink-900">{g.attendance_percentage}%</span>
-                  <TrendIndicator trend={g.attendance_percentage >= 90 ? 'up' : 'stable'} />
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="w-12 sm:w-14 text-right text-sm font-extrabold text-ink-900">{g.attendance_percentage}%</span>
+                    <TrendIndicator trend={g.attendance_percentage >= 90 ? 'up' : 'stable'} />
+                  </div>
                 </button>
 
                 {/* 2. Group Content (Sections Dropdown) */}
                 {isGroupOpen && (
-                  <div className="bg-ink-50/50 px-4 py-3 border-t border-ink-100 animate-slide-down">
+                                <div className="bg-ink-50/50 px-3 py-3 border-t border-ink-100 animate-slide-down sm:px-4">
                     {isSectionsLoading && sections.length === 0 ? (
                       <div className="flex items-center gap-2 py-3 px-3 text-xs text-ink-500">
                         <Loader2 className="h-4 w-4 animate-spin text-brand-600" />
@@ -300,7 +302,7 @@ export function StudentAttendance() {
                               <button
                                 type="button"
                                 onClick={() => setExpandedSectionId(isSectionOpen ? null : s.section_id)}
-                                className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors cursor-pointer ${
+                                className={`flex w-full items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 text-left transition-colors cursor-pointer ${
                                   isSectionOpen ? 'bg-brand-50/40 font-semibold' : 'hover:bg-ink-50'
                                 }`}
                               >
@@ -309,10 +311,10 @@ export function StudentAttendance() {
                                     isSectionOpen ? 'rotate-90 text-brand-600' : ''
                                   }`}
                                 />
-                                <span className="w-28 text-xs font-bold text-ink-800">
+                                <span className="min-w-0 truncate text-xs font-bold text-ink-800 sm:w-28">
                                   Section {s.section_name}
                                 </span>
-                                <span className="text-xs font-medium text-ink-500">
+                                <span className="whitespace-nowrap text-[11px] sm:text-xs font-medium text-ink-500">
                                   {s.present_today}/{s.total_students} present
                                 </span>
                                 <div className="flex-1 max-w-md hidden md:block">
@@ -322,16 +324,18 @@ export function StudentAttendance() {
                                     color={s.attendance_percentage >= 95 ? 'success' : s.attendance_percentage >= 85 ? 'brand' : 'warning'}
                                   />
                                 </div>
-                                <span className="w-12 text-right text-xs font-bold text-ink-900">
-                                  {s.attendance_percentage}%
-                                </span>
-                                <TrendIndicator trend={s.attendance_percentage >= 90 ? 'up' : 'stable'} />
+                                <div className="ml-auto flex shrink-0 items-center gap-2">
+                                  <span className="w-12 text-right text-xs font-bold text-ink-900">
+                                    {s.attendance_percentage}%
+                                  </span>
+                                  <TrendIndicator trend={s.attendance_percentage >= 90 ? 'up' : 'stable'} />
+                                </div>
                               </button>
 
                               {/* 3. Section Content (Students List Table) */}
                               {isSectionOpen && (
-                                <div className="border-t border-ink-100 bg-white p-4 animate-slide-down">
-                                  <div className="mb-3 flex items-center justify-between">
+                                <div className="border-t border-ink-100 bg-white p-3 sm:p-4 animate-slide-down">
+                                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                                     <span className="text-[11px] font-extrabold uppercase tracking-wide text-ink-500">
                                       Students List — {g.group_name} · Section {s.section_name}
                                     </span>
@@ -356,13 +360,13 @@ export function StudentAttendance() {
                                     </div>
                                   ) : (
                                     <div className="overflow-x-auto scrollbar-thin">
-                                      <table className="w-full text-left text-xs">
+                                      <table className="w-full min-w-[480px] text-left text-xs">
                                         <thead>
                                           <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400">
-                                            <th className="py-2 pr-4 font-bold">ROLL NO.</th>
-                                            <th className="py-2 pr-4 font-bold">STUDENT</th>
-                                            <th className="py-2 pr-4 font-bold">STATUS</th>
-                                            <th className="py-2 font-bold">LEAVE</th>
+                                            <th className="py-2 pr-4 font-bold whitespace-nowrap">ROLL NO.</th>
+                                            <th className="py-2 pr-4 font-bold whitespace-nowrap">STUDENT</th>
+                                            <th className="py-2 pr-4 font-bold whitespace-nowrap">STATUS</th>
+                                            <th className="py-2 font-bold whitespace-nowrap">LEAVE</th>
                                           </tr>
                                         </thead>
                                         <tbody className="divide-y divide-ink-100">

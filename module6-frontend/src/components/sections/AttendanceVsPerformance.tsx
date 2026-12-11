@@ -120,9 +120,9 @@ const scatterData = rawScatter.map((s: ScatterPoint) => {
         {/* Scatter Plot */}
         <Card className="p-4 lg:col-span-3 flex flex-col justify-between">
           <div>
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <BarChart3 className="h-4 w-4 text-brand-600" />
+                <BarChart3 className="h-4 w-4 shrink-0 text-brand-600" />
                 <span className="text-sm font-bold text-ink-900">Attendance vs Result Correlation</span>
               </div>
               <span className="text-xs font-semibold text-ink-400">{scatterData.length} Students Plotted</span>
@@ -150,7 +150,7 @@ const scatterData = rawScatter.map((s: ScatterPoint) => {
         {/* 3 Attendance Bands with Distinct Dedicated Colors */}
         <Card className="p-4 lg:col-span-2 flex flex-col justify-between">
           <div>
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-bold text-ink-900">Average Result by Attendance Band</span>
               <span className="text-xs font-semibold text-ink-400">3 Thresholds</span>
             </div>
@@ -158,15 +158,15 @@ const scatterData = rawScatter.map((s: ScatterPoint) => {
             <div className="space-y-4">
               {bands.map((b) => (
                 <div key={b.key} className="rounded-xl border border-ink-200/70 p-3 bg-white">
-                  <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                    <div className="flex min-w-0 items-center gap-1.5">
                       <span
                         className="h-2 w-2 rounded-full shrink-0"
                         style={{ backgroundColor: b.dot }}
                       />
                       <span className="font-bold text-ink-800">{b.label}</span>
                     </div>
-                    <span className="font-semibold text-ink-500">{b.students} students</span>
+                    <span className="shrink-0 font-semibold text-ink-500">{b.students} students</span>
                   </div>
 
                   <div className="flex items-center gap-3">

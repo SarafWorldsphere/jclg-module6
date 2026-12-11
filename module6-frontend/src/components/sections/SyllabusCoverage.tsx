@@ -140,7 +140,7 @@ export function SyllabusCoverage() {
         subtitle="Planned vs completed syllabus by group, section, subject and faculty"
         icon={<BookOpen className="h-4.5 w-4.5" />}
         action={
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {loading && (
               <div className="flex items-center gap-1.5 text-xs text-brand-600 font-semibold">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -200,7 +200,7 @@ export function SyllabusCoverage() {
 
             return (
               <Card key={`${row.faculty_id}-${row.subject_name}-${idx}`} hover className="p-4">
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 pr-2">
                     <div className="flex items-center gap-2">
                       <span
@@ -215,7 +215,7 @@ export function SyllabusCoverage() {
                       {row.group_name} · {row.faculty_name}
                     </div>
                   </div>
-                  <Pill color={sc.color}>{sc.label}</Pill>
+                  <div className="shrink-0"><Pill color={sc.color}>{sc.label}</Pill></div>
                 </div>
 
                 <div className="mt-3 space-y-1.5">
@@ -240,28 +240,28 @@ export function SyllabusCoverage() {
             );
           })}
           {syllabusList.length === 0 && !loading && (
-            <div className="col-span-3 py-8 text-center text-xs text-ink-400">
+            <div className="col-span-full py-8 text-center text-xs text-ink-400">
               No syllabus coverage records found.
             </div>
           )}
         </div>
       ) : (
         <Card className="overflow-hidden">
-          <div className="border-b border-ink-100 bg-ink-50/60 px-4 py-2.5 flex items-center justify-between">
+          <div className="border-b border-ink-100 bg-ink-50/60 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-bold text-ink-900">Faculty-wise Syllabus Summary</span>
             <span className="text-xs font-semibold text-ink-500">{syllabusList.length} Entries</span>
           </div>
           <div className="overflow-x-auto scrollbar-thin max-h-96">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[700px] text-left text-xs">
               <thead className="sticky top-0 bg-white">
                 <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400">
-                  <th className="px-4 py-2.5 font-bold">Faculty Name</th>
-                  <th className="px-4 py-2.5 font-bold">Subject</th>
-                  <th className="px-4 py-2.5 font-bold">Group</th>
-                  <th className="px-4 py-2.5 font-bold">Planned</th>
-                  <th className="px-4 py-2.5 font-bold">Completed</th>
-                  <th className="px-4 py-2.5 font-bold">Remaining</th>
-                  <th className="px-4 py-2.5 font-bold">Status</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Faculty Name</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Subject</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Group</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Planned</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Completed</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Remaining</th>
+                  <th className="px-4 py-2.5 font-bold whitespace-nowrap">Status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100">

@@ -20,6 +20,7 @@ import { getProgressOverview, type ProgressOverviewData } from '@/services/api';
 
 function App() {
   const [activeSection, setActiveSection] = useState<string>('overview');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [overviewData, setOverviewData] = useState<ProgressOverviewData | null>(null);
 
   useEffect(() => {
@@ -40,21 +41,27 @@ function App() {
   const pendingResults = overviewData?.academic.results_pending ?? 0;
 
   return (
-    <div className="min-h-screen bg-[#F4F6FB] text-ink-900 flex">
+    <div className="min-h-screen bg-[#F4F6FB] text-ink-900 flex overflow-x-hidden">
       {/* 1. Left Sidebar Navigation */}
-      <Sidebar activeSection={activeSection} onSelectSection={setActiveSection} />
+      <Sidebar
+        activeSection={activeSection}
+        onSelectSection={setActiveSection}
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+      />
 
       {/* 2. Main Layout Container */}
-      <div className="flex flex-1 flex-col pl-64 min-w-0">
+      <div className="flex flex-1 flex-col min-w-0 lg:pl-64">
         {/* Top Header */}
         <TopHeader
           collegeName="Demo Junior College"
           subtitle="Principal Dashboard"
           alertCount={totalAlerts}
+          onOpenMenu={() => setMobileMenuOpen(true)}
         />
 
         {/* Main Content Body */}
-        <main className="mx-auto w-full max-w-[1440px] space-y-6 px-8 py-6">
+        <main className="mx-auto w-full max-w-[1440px] space-y-6 px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
           {/* 1. Overview View */}
           {activeSection === 'overview' && (
             <div className="space-y-6 animate-fade-in">
@@ -62,7 +69,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Module 6 · Overview
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Progress Monitoring & Academic Tracking
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -127,7 +134,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Student Monitoring
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Student Attendance & Absentee Tracking
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -146,7 +153,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Faculty Monitoring
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Faculty Activity & Syllabus Coverage
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -166,7 +173,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Academic Performance
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Examinations, Marks & Progress Analytics
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -188,7 +195,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Group Health
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Group-wise Academic Health & Risk Indicators
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -207,7 +214,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Alerts & Notifications
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Early-Warning Alerts & AI Anomaly Detection
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -226,7 +233,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   AI Analysis
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   AI-Powered Insights & Strategic Recommendations
                 </h2>
                 <p className="text-xs font-medium text-ink-500">
@@ -245,7 +252,7 @@ function App() {
                 <span className="text-xs font-bold text-brand-600 tracking-wider uppercase">
                   Principal Actions
                 </span>
-                <h2 className="text-2xl font-extrabold tracking-tight text-ink-900">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">
                   Directives, Action Plans & Administrative Tracking
                 </h2>
                 <p className="text-xs font-medium text-ink-500">

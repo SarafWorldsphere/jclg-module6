@@ -43,20 +43,20 @@ function KpiTile({
     danger: 'bg-danger-50 text-danger-600 ring-danger-100',
   };
   return (
-    <Card hover className="p-4">
+    <Card hover className="p-3 sm:p-4">
       <div className="flex items-start justify-between">
-        <div className={`flex h-9 w-9 items-center justify-center rounded-xl ring-1 ${toneMap[tone]}`}>
+        <div className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl ring-1 ${toneMap[tone]}`}>
           {icon}
         </div>
         {trend && <TrendIndicator trend={trend} />}
       </div>
-      <div className="mt-3">
-        <div className="text-2xl font-extrabold tracking-tight text-ink-900">{value}</div>
-        <div className="text-xs font-semibold text-ink-500">{label}</div>
+      <div className="mt-2.5 sm:mt-3">
+        <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink-900">{value}</div>
+        <div className="text-[11px] sm:text-xs font-semibold text-ink-500">{label}</div>
       </div>
-      <div className="mt-2 flex items-end justify-between gap-2">
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
         {sub && <span className="text-[11px] font-medium text-ink-400">{sub}</span>}
-        {spark && <div className="w-20"><Sparkline data={spark} color={sparkColor ?? '#3471f5'} /></div>}
+        {spark && <div className="w-16 sm:w-20"><Sparkline data={spark} color={sparkColor ?? '#3471f5'} /></div>}
       </div>
     </Card>
   );
@@ -126,7 +126,7 @@ export function CollegeOverview() {
             <span className="text-sm font-bold text-ink-900">Students</span>
             <span className="ml-auto text-[11px] font-semibold text-success-600">Live API</span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <KpiTile
               icon={<Users className="h-4 w-4" />}
               label="Total Students"
@@ -173,7 +173,7 @@ export function CollegeOverview() {
             <span className="text-sm font-bold text-ink-900">Faculty</span>
             <span className="ml-auto text-[11px] font-semibold text-ink-500">{facultyPresent} present</span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <KpiTile
               icon={<Users className="h-4 w-4" />}
               label="Total Faculty"
@@ -219,7 +219,7 @@ export function CollegeOverview() {
               {resultsPending} results pending
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             <KpiTile
               icon={<ClipboardList className="h-4 w-4" />}
               label="Exams Today"

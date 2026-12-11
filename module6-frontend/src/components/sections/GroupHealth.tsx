@@ -56,12 +56,12 @@ export function GroupHealthOverview() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {healthList.map((g) => {
           const status = statusMap[g.health_status.toUpperCase()] || 'healthy';
           return (
             <Card key={g.group_id} hover className="p-4">
-              <div className="flex items-start justify-between">
+              <div className="flex items-start justify-between gap-2">
                 <span className="text-lg font-extrabold text-ink-900">{g.group_name}</span>
                 <StatusBadge status={status} />
               </div>
@@ -121,7 +121,7 @@ export function GroupHealthOverview() {
         if (!g) return null;
         return (
           <Card className="mt-3 p-4 animate-slide-down">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-sm font-bold text-ink-900">{g.group_name} Health Breakdown</span>
               <span className="text-xs text-ink-400">·</span>
               <span className="text-xs font-semibold text-ink-500">{g.total_students} Enrolled Students</span>

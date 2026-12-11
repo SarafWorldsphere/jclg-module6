@@ -10,6 +10,7 @@ import {
   Bell,
   Sparkles,
   CheckSquare,
+  X,
 } from 'lucide-react';
 import { getPrincipalProfile, type PrincipalProfileData } from '@/services/api';
 
@@ -40,9 +41,11 @@ function getInitials(name?: string): string {
 interface SidebarProps {
   activeSection: string;
   onSelectSection: (id: string) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
-export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
+export function Sidebar({ activeSection, onSelectSection, isOpen = false, onClose }: SidebarProps) {
   const [profile, setProfile] = useState<PrincipalProfileData['principal'] | null>(null);
 
   useEffect(() => {
@@ -61,8 +64,18 @@ export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handleNavClick = (id: string) => {
     onSelectSection(id);
+    onClose?.();
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
@@ -73,33 +86,60 @@ export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
   const roleName = profile?.role_name || 'Principal';
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 flex w-64 flex-col justify-between border-r border-ink-200/80 bg-white text-ink-900 shadow-sm transition-all duration-300">
-      {/* Top Section: Brand Logo & Title */}
-      <div className="flex flex-col">
-        <div className="flex items-center gap-3 border-b border-ink-200/80 px-5 py-4 bg-white">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-ink-200/80 shadow-xs bg-white">
-            <img
-              src="/images/college_logo.jpeg"
-              alt="SWAIS Logo"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="leading-tight overflow-hidden">
-            <div className="flex items-center gap-1.5">
-              <span className="text-sm font-extrabold tracking-tight text-ink-900">SWAIS</span>
-              <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-700">Principal</span>
+    <>
+      {/* Mobile / Tablet Backdrop */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-ink-900/40 backdrop-blur-[1px] transition-opacity lg:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-ink-200/80 bg-white text-ink-900 shadow-lg transition-transform duration-300 lg:z-40 lg:translate-x-0 lg:shadow-sm ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        {/* Top Section: Brand Logo & Title */}
+        <div className="flex flex-col min-h-0 flex-1">
+          <div className="flex items-center justify-between gap-2 border-b border-ink-200/80 px-5 py-4 bg-white">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-ink-200/80 shadow-xs bg-white">
+                <img
+                  src="/images/college_logo.jpeg"
+                  alt="SWAIS Logo"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="leading-tight overflow-hidden">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-extrabold tracking-tight text-ink-900">SWAIS</span>
+                  <span className="rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-700">Principal</span>
+                </div>
+                <span className="truncate text-[11px] font-medium text-ink-500 block">Demo Junior College</span>
+              </div>
             </div>
-            <span className="truncate text-[11px] font-medium text-ink-500 block">Demo Junior College</span>
-          </div>
-        </div>
 
-        {/* Navigation Menu */}
-        <div className="px-3 py-4">
-          <div className="px-3 pb-2 text-[10px] font-extrabold uppercase tracking-widest text-ink-400">
-            MENU
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation menu"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-700 lg:hidden"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
 
-          <nav className="space-y-1 overflow-y-auto max-h-[calc(100vh-220px)] scrollbar-thin">
+          {/* Navigation Menu */}
+          <div className="flex-1 overflow-y-auto px-3 py-4 scrollbar-thin">
+            <div className="px-3 pb-2 text-[10px] font-extrabold uppercase tracking-widest text-ink-400">
+              MENU
+            </div>
+
+            <nav className="space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
@@ -153,5 +193,6 @@ export function Sidebar({ activeSection, onSelectSection }: SidebarProps) {
         </div>
       </div>
     </aside>
+    </>
   );
 }

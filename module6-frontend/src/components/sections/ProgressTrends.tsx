@@ -129,9 +129,9 @@ export function ProgressTrends() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* 4 Category Cards in 2x2 grid */}
-        <div className="grid grid-cols-2 gap-3 lg:col-span-2">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:col-span-2">
           {categories.map((c) => (
-            <Card key={c.key} hover className="p-4 flex flex-col justify-between">
+            <Card key={c.key} hover className="p-3 sm:p-4 flex flex-col justify-between">
               <div>
                 <div className="flex items-start justify-between">
                   <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${c.bg}`}>
@@ -140,7 +140,7 @@ export function ProgressTrends() {
                   <TrendIndicator trend={c.trend} />
                 </div>
                 <div className="mt-3">
-                  <div className="text-2xl font-extrabold text-ink-900">{c.pct}%</div>
+                  <div className="text-xl sm:text-2xl font-extrabold text-ink-900">{c.pct}%</div>
                   <div className="text-sm font-bold text-ink-800">{c.label}</div>
                   <div className="text-[11px] font-medium text-ink-400">
                     {c.count} students {totalStudents > 0 ? `(${c.count}/${totalStudents})` : ''}
@@ -162,10 +162,10 @@ export function ProgressTrends() {
         {/* Trend Over Exams Graph Card */}
         <Card className="p-4 flex flex-col justify-between">
           <div>
-            <div className="mb-3 flex items-start justify-between gap-2">
+            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <span className="text-sm font-bold text-ink-900 leading-tight">Trend Over Exams</span>
               {/* Color legend */}
-              <div className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
+              <div className="flex flex-wrap items-center justify-start gap-x-2.5 gap-y-1 sm:justify-end">
                 {ORDERED_KEYS.map((key) => {
                   const cfg = categoryConfigs[key];
                   return (

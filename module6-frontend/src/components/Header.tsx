@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { Calendar, ChevronDown, LogOut, Bell } from 'lucide-react';
+import { Calendar, ChevronDown, LogOut, Bell, Menu } from 'lucide-react';
 import type { AlertCategory } from '@/types';
 
 export function TopHeader({
   collegeName = 'SWAIS Demo Junior College',
   subtitle = 'Principal Dashboard',
+  onOpenMenu,
 }: {
   collegeName?: string;
   subtitle?: string;
   alertCount?: number;
+  onOpenMenu?: () => void;
 }) {
   const [academicYear, setAcademicYear] = useState('AY 2026–27');
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -21,25 +23,37 @@ export function TopHeader({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-ink-200/80 bg-white px-8 shadow-sm">
-      {/* Left: College Name & Principal Role */}
-      <div>
-        <h1 className="text-base font-bold tracking-tight text-ink-900">{collegeName}</h1>
-        <p className="text-xs text-ink-500 font-medium">{subtitle}</p>
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-2 border-b border-ink-200/80 bg-white px-4 shadow-sm sm:px-6 lg:px-8">
+      {/* Left: Mobile Menu Button + College Name & Principal Role */}
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        {onOpenMenu && (
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label="Open navigation menu"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-ink-200 bg-white text-ink-700 transition-colors hover:bg-ink-50 hover:text-ink-900 lg:hidden"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        )}
+        <div className="min-w-0">
+          <h1 className="truncate text-sm font-bold tracking-tight text-ink-900 sm:text-base">{collegeName}</h1>
+          <p className="truncate text-[11px] font-medium text-ink-500 sm:text-xs">{subtitle}</p>
+        </div>
       </div>
 
       {/* Right: Academic Year Selector + Logout */}
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {/* Academic Year Selector */}
         <div className="relative">
           <button
             type="button"
             onClick={() => setOpenDropdown((v) => !v)}
-            className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink-800 shadow-2xs transition-all hover:bg-ink-50 hover:border-ink-300"
+            className="flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-ink-800 shadow-2xs transition-all hover:border-ink-300 hover:bg-ink-50 sm:gap-2 sm:px-3.5 sm:text-xs"
           >
-            <Calendar className="h-3.5 w-3.5 text-brand-600" />
-            <span>{academicYear}</span>
-            <ChevronDown className={`h-3.5 w-3.5 text-ink-400 transition-transform ${openDropdown ? 'rotate-180' : ''}`} />
+            <Calendar className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+            <span className="whitespace-nowrap">{academicYear}</span>
+            <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-ink-400 transition-transform ${openDropdown ? 'rotate-180' : ''}`} />
           </button>
 
           {openDropdown && (
@@ -70,10 +84,11 @@ export function TopHeader({
         {/* Logout Button */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700 shadow-2xs transition-all hover:bg-ink-50 hover:text-ink-900 active:scale-95"
+          aria-label="Logout"
+          className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-ink-700 shadow-2xs transition-all hover:bg-ink-50 hover:text-ink-900 active:scale-95 sm:px-3.5"
         >
           <LogOut className="h-3.5 w-3.5 text-ink-500" />
-          <span>Logout</span>
+          <span className="hidden sm:inline">Logout</span>
         </button>
       </div>
     </header>
@@ -134,7 +149,7 @@ export function AlertsSummary({
           <div className="text-[10px] font-bold uppercase tracking-wide text-ink-400">Active Alerts</div>
         </div>
       </div>
-      <div className="h-9 w-px bg-ink-200" />
+      <div className="hidden h-9 w-px bg-ink-200 sm:block" />
       <div className="flex flex-wrap items-center gap-2">
         {categories.map((c) => {
           const isActive = active === c.key;

@@ -39,22 +39,22 @@ export function EarlyWarning() {
 
       {/* Alert table */}
       <Card className="mt-4 overflow-hidden">
-        <div className="flex items-center justify-between border-b border-ink-100 bg-ink-50/60 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/60 px-4 py-2.5">
           <span className="text-sm font-bold text-ink-900">At-Risk Student Alerts</span>
           <span className="text-xs font-semibold text-ink-500">{riskStudents.length} flagged</span>
         </div>
         <div className="overflow-x-auto scrollbar-thin">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[720px] text-left text-xs">
             <thead>
               <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400">
-                <th className="px-4 py-2.5 font-bold">Student</th>
-                <th className="px-4 py-2.5 font-bold">Group</th>
-                <th className="px-4 py-2.5 font-bold">Section</th>
-                <th className="px-4 py-2.5 font-bold">Risk Level</th>
-                <th className="px-4 py-2.5 font-bold">Reason</th>
-                <th className="px-4 py-2.5 font-bold">Last Result</th>
-                <th className="px-4 py-2.5 font-bold">Attendance</th>
-                <th className="px-4 py-2.5 font-bold">Action</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Student</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Group</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Section</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Risk Level</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Reason</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Last Result</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Attendance</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">

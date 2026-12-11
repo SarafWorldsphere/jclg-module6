@@ -32,19 +32,21 @@ export function PrincipalAction() {
             <Card key={item.id} hover className="overflow-hidden">
               <div className="flex items-stretch gap-0">
                 <div className={`w-1 shrink-0 ${cfg.bar}`} />
-                <div className="flex flex-1 items-center gap-3 px-4 py-3">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${cfg.chip} ring-1`}>
-                    <span className={`h-2 w-2 rounded-full ${cfg.dot}`} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`chip ${cfg.chip} capitalize ring-1`}>{item.severity}</span>
-                      <span className="text-[11px] font-semibold text-ink-400">{item.scope}</span>
+                <div className="flex flex-1 flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center sm:px-4">
+                  <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${cfg.chip} ring-1`}>
+                      <span className={`h-2 w-2 rounded-full ${cfg.dot}`} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`chip ${cfg.chip} capitalize ring-1`}>{item.severity}</span>
+                        <span className="text-[11px] font-semibold text-ink-400">{item.scope}</span>
+                      </div>
+                      <h3 className="mt-1 text-sm font-bold text-ink-900 text-balance">{item.title}</h3>
+                      <p className="mt-0.5 text-xs font-medium text-ink-500">{item.detail}</p>
                     </div>
-                    <h3 className="mt-1 text-sm font-bold text-ink-900 text-balance">{item.title}</h3>
-                    <p className="mt-0.5 text-xs font-medium text-ink-500">{item.detail}</p>
                   </div>
-                  <button className="shrink-0 self-center inline-flex items-center gap-1 rounded-lg bg-ink-100 px-3 py-1.5 text-[11px] font-bold text-ink-700 transition-colors hover:bg-brand-100 hover:text-brand-700">
+                  <button className="ml-11 self-start shrink-0 inline-flex items-center gap-1 rounded-lg bg-ink-100 px-3 py-1.5 text-[11px] font-bold text-ink-700 transition-colors hover:bg-brand-100 hover:text-brand-700 sm:ml-0 sm:self-center">
                     View Details <ArrowUpRight className="h-3 w-3" />
                   </button>
                 </div>

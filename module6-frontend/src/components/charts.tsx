@@ -60,12 +60,12 @@ export function GroupedBars({
   max?: number;
 }) {
   return (
-    <div className="flex items-end gap-3" style={{ height }}>
+    <div className="flex items-end gap-2 sm:gap-3" style={{ height }}>
       {data.map((d, i) => {
         const pct = (d.value / max) * 100;
         return (
-          <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className="text-xs font-bold text-ink-700">{d.value}</span>
+          <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+            <span className="text-[11px] sm:text-xs font-bold text-ink-700">{d.value}</span>
             <div className="flex w-full flex-1 items-end">
               <div
                 className="w-full rounded-t-md transition-all duration-700 ease-out"
@@ -76,7 +76,7 @@ export function GroupedBars({
                 }}
               />
             </div>
-            <span className="text-[10px] font-semibold text-ink-500">{d.label}</span>
+            <span className="max-w-full truncate text-[10px] font-semibold text-ink-500" title={d.label}>{d.label}</span>
           </div>
         );
       })}

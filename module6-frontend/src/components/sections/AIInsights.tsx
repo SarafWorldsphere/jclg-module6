@@ -38,7 +38,7 @@ export function AIInsights() {
               </div>
               <h3 className="mt-3 text-sm font-bold leading-snug text-ink-900 text-balance">{insight.title}</h3>
               <p className="mt-1.5 text-xs font-medium leading-relaxed text-ink-600">{insight.detail}</p>
-              <div className="mt-3 flex items-center justify-between border-t border-ink-100 pt-2.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 pt-2.5">
                 <div className="flex items-center gap-2 text-[11px] font-semibold text-ink-500">
                   <span className="rounded bg-ink-100 px-1.5 py-0.5 text-ink-600">{insight.scope}</span>
                   <span>{insight.date}</span>

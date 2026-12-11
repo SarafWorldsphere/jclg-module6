@@ -106,20 +106,20 @@ export function FacultyMonitoring() {
 
       {/* Faculty table */}
       <Card className="mt-4 overflow-hidden">
-        <div className="border-b border-ink-100 bg-ink-50/60 px-4 py-2.5 flex items-center justify-between">
+        <div className="border-b border-ink-100 bg-ink-50/60 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-bold text-ink-900">Faculty Status — Today</span>
           <span className="text-xs font-semibold text-ink-500">{facultyList.length} Teachers registered</span>
         </div>
         <div className="overflow-x-auto scrollbar-thin max-h-96">
-          <table className="w-full text-left text-xs">
+          <table className="w-full min-w-[640px] text-left text-xs">
             <thead className="sticky top-0 bg-white">
               <tr className="border-b border-ink-100 text-[10px] uppercase tracking-wide text-ink-400">
-                <th className="px-4 py-2.5 font-bold">Faculty Name</th>
-                <th className="px-4 py-2.5 font-bold">Department</th>
-                <th className="px-4 py-2.5 font-bold">Today's Periods</th>
-                <th className="px-4 py-2.5 font-bold">Completed</th>
-                <th className="px-4 py-2.5 font-bold">Progress</th>
-                <th className="px-4 py-2.5 font-bold">Status</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Faculty Name</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Department</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Today's Periods</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Completed</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Progress</th>
+                <th className="px-4 py-2.5 font-bold whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink-100">
